@@ -29,10 +29,10 @@ python predict.py
 
 ML-модуль передаёт оценку риска отказа оборудования в ближайшие 24 часа.
 
-- `ml.py` — функции модели.
-- `models/failure_model.joblib` — обученная модель.
-- `predict.py` — получение прогнозов.
-- `results/forecast.json` — результаты для других агентов.
+- `ml.py` - функции модели.
+- `models/failure_model.joblib` - обученная модель.
+- `predict.py` - получение прогнозов.
+- `results/forecast.json` - результаты для других агентов.
 
 Основные поля прогноза: `machine_id`, `failure_risk`, `prediction_status`.
 
