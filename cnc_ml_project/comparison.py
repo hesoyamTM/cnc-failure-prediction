@@ -7,9 +7,6 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score, fbeta_score, precision_score, recall_score, confusion_matrix
-from catboost import CatBoostClassifier
-from xgboost import XGBClassifier
-
 from ml import HOURS, make_x, test_model
 
 VAL_TIME = pd.Timestamp('2026-11-07 00:00:00', tz='Europe/Moscow')
@@ -35,12 +32,14 @@ def train_algorithm(table, name):
             class_weight='balanced_subsample', random_state=42, n_jobs=-1
         )
     elif name == 'CatBoost':
+        from catboost import CatBoostClassifier
         model = CatBoostClassifier(
             iterations=200, depth=5, learning_rate=0.05,
             auto_class_weights='Balanced', random_seed=42,
             verbose=False, thread_count=2, allow_writing_files=False
         )
     elif name == 'XGBoost':
+        from xgboost import XGBClassifier
         neg = int((y == 0).sum())
         pos = int((y == 1).sum())
         model = XGBClassifier(

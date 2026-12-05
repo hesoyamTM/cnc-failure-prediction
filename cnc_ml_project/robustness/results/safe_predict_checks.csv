@@ -1,0 +1,10 @@
+case,status,risk,quality_reason,expected,passed
+Нормальная история,ok,0.0,,ok,True
+Нет значений четырёх датчиков,insufficient_data,,missing_sensor_values,insufficient_data,True
+Потеря одной строки,insufficient_data,,incomplete_24h_grid,insufficient_data,True
+Устаревшие измерения,stale_reading,,,stale_reading,True
+Нет данных станка,not_monitored,,,not_monitored,True
+Активный отказ,active_failure,,,active_failure,True
+Все станки без телеметрии,not_monitored,,,not_monitored,True
+Новый ID,insufficient_data,,unknown_machine,insufficient_data,True
+Неизвестный режим,insufficient_data,,unknown_or_abnormal_state_in_history,insufficient_data,True

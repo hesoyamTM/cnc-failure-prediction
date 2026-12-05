@@ -1,0 +1,25 @@
+{
+  "dat_files": 5,
+  "total_recording_seconds": 92.58,
+  "all_values_decoded_and_finite": true,
+  "wear_conditions_have_different_signal_features": true,
+  "channel_2_500_1000_hz_rms_v": {
+    "new_inserts": 0.00752547,
+    "medium_wear": 0.00882175,
+    "limit_wear": 0.01077644
+  },
+  "channel_2_500_1000_hz_increases_with_supplied_wear_labels": true,
+  "validates": [
+    "binary DAT ingestion",
+    "voltage-to-acceleration conversion",
+    "vibration feature extraction",
+    "exploratory distinction between supplied operating conditions",
+    "an exploratory monotonic trend in one precomputed frequency band"
+  ],
+  "does_not_validate": [
+    "24-hour failure probability",
+    "24-hour tabular-model performance on real failures",
+    "generalization to another machine or production period"
+  ],
+  "reason": "DAT files contain seconds of waveforms and no 24-hour failure outcomes or other A08 predictors."
+}

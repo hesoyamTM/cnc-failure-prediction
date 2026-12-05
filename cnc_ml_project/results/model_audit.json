@@ -1,0 +1,19 @@
+{
+  "selection_uses_test": false,
+  "threshold_uses_test": false,
+  "temporal_split": true,
+  "feature_leakage_checks_passed": true,
+  "test_rows": 195,
+  "test_failure_rows": 32,
+  "eligible_failure_events": 4,
+  "detected_failure_events": 4,
+  "no_skill_average_precision": 0.1641,
+  "model_average_precision": 0.9991,
+  "limitations": [
+    "A08/A09 are synthetic",
+    "Only three monitored machines and four eligible test failures",
+    "Rows within one 24-hour pre-failure window are correlated",
+    "Risk scores are not calibrated probabilities",
+    "Real DAT files contain no 24-hour failure outcomes"
+  ]
+}

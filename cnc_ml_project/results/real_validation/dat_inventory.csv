@@ -1,0 +1,6 @@
+﻿file,condition,channels,sample_rate_hz,samples_per_channel,duration_s,sha256
+AXILE_G6-?????-420-450.dat,axile_cutting,1,111111.11111111111,6370000,57.33,8db7345c9bff06f6b35231f5eb91d7762b97371a8f4709464b871a7bdcd03df8
+MAHO-500-(02)-ի???ԫ? ի?-1600_??-???(02).dat,idle,2,100000.0,425000,4.25,e9a5cc2186776efaa7fa36019e33eb2d3f92ac05046731712f5241cc9d779770
+MAHO-500-(09-2) ????? ????Կ??.dat,new_inserts,2,20000.0,180000,9.0,cbc85077b0d3fdd988d5daaabd4491c71aafaa577dd7df389447704e059a0b3c
+MAHO-500-(09-6)- ???񡿮 ?????.dat,medium_wear,2,20000.0,170000,8.5,23aeeb5c113a9f79b38c67e36acba1907b8e3585ee918f6caa958f3a47fbd0ae
+MAHO-500-(10-1)-????ѽ??ٮ ?????.dat,limit_wear,2,20000.0,270000,13.5,91b5a5447d8f737fdf8e3e892c88f852c4e71c3b3d90a305c0405c6d90fb637b

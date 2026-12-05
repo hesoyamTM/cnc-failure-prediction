@@ -36,7 +36,7 @@
     "positioning_limit_mm":0.01,
     "constraints":"Контурное фрезерование и круговая интерполяция XY",
     "source_timestamp":"2026-11-28T06:00:00.000Z",
-    "failure_risk":0.0002,
+    "failure_risk":0.0,
     "prediction_status":"ok",
     "prediction_at":"2026-11-28 09:00:00+03:00",
     "horizon_hours":24
@@ -57,7 +57,7 @@
     "positioning_limit_mm":0.01,
     "constraints":"Альтернативный центр. Поддерживает те же методы обработки",
     "source_timestamp":"2026-11-28T06:00:00.000Z",
-    "failure_risk":0.0001,
+    "failure_risk":0.0,
     "prediction_status":"ok",
     "prediction_at":"2026-11-28 09:00:00+03:00",
     "horizon_hours":24
@@ -78,7 +78,7 @@
     "positioning_limit_mm":0.02,
     "constraints":"Позиционирование XY и осевая обработка Z. Контурное фрезерование и круговая интерполяция под нагрузкой недоступны",
     "source_timestamp":"2026-11-28T06:00:00.000Z",
-    "failure_risk":0.0002,
+    "failure_risk":0.0,
     "prediction_status":"ok",
     "prediction_at":"2026-11-28 09:00:00+03:00",
     "horizon_hours":24

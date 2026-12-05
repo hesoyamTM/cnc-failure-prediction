@@ -1,0 +1,8 @@
+case,machine_id,status,risk,expected,passed
+Нормальная телеметрия,M01,ok,0.0,ok,True
+Нет телеметрии станка,M01,not_monitored,,not_monitored,True
+Последняя точка 9 часов назад,M01,stale_reading,,stale_reading,True
+Активный отказ в state,M01,active_failure,,active_failure,True
+Активный отказ в журнале,M01,active_failure,,active_failure,True
+Оборудование без датчиков,Q01,not_monitored,,not_monitored,True
+24 часа без четырёх датчиков (строки остаются),M01,ok,0.0001,отказ от прогноза / ручная проверка,False

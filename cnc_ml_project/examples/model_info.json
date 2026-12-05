@@ -1,5 +1,5 @@
 {
-  "model": "CatBoost",
-  "risk_threshold": 0.1,
+  "model": "Logistic Regression",
+  "risk_threshold": 0.75,
   "note": "Исторический тест: модель не обучалась на данных тестового периода. Риск не является калиброванной вероятностью."
 }

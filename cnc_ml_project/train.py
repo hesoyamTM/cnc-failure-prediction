@@ -9,7 +9,6 @@ from comparison import compare_models, train_algorithm, evaluate_model
 from diagnostics import run_diagnostics
 
 ROOT = Path(__file__).resolve().parent
-WORKING_MODEL = 'CatBoost'  
 
 def main():
     a05, a08, a09 = load_data(ROOT / 'data' / 'raw')
@@ -35,7 +34,9 @@ def main():
     comparison, best_by_validation, _, _, lead_times, scan = compare_models(
         train, test, events, include_scan=True
     )
-    selected = WORKING_MODEL
+    # Алгоритм выбирается только по валидационному периоду. Тест не участвует
+    # ни в выборе модели, ни в подборе порога.
+    selected = best_by_validation
     row = comparison[(comparison['model'] == selected) &
                      (comparison['period'] == 'validation')].iloc[0]
     selected_bundle = train_algorithm(train, selected)
@@ -53,6 +54,10 @@ def main():
 
     final_model = train_algorithm(known, selected)
     final_model['threshold'] = selected_bundle['threshold']
+    final_model['trained_through'] = str(known['timestamp'].max())
+    final_model['training_rows'] = int(len(known))
+    selected_bundle['trained_through'] = str(train['timestamp'].max())
+    selected_bundle['training_rows'] = int(len(train))
     forecast = predict_machines(final_model, a08, a09, a05)
 
     (ROOT / 'models').mkdir(exist_ok=True)
@@ -61,15 +66,42 @@ def main():
     # Эта версия обучена только до начала теста: её используем в исторических примерах.
     joblib.dump(selected_bundle, ROOT / 'models' / 'evaluation_model.joblib')
     with open(ROOT / 'results' / 'metrics.json', 'w', encoding='utf-8') as file:
-        json.dump({'selected_model': selected,
+        json.dump({'data_scope': 'synthetic A08/A09 only',
+                   'real_data_note': 'Реальные DAT проверяют тракт вибрации, но не точность прогноза на 24 часа.',
+                   'selected_model': selected,
                    'best_by_validation': best_by_validation,
-                   'model_choice': 'CatBoost выбран командой для прототипа после анализа результатов',
+                   'model_choice': 'Алгоритм и порог выбраны только по валидации; при равенстве метрик выбрана более простая модель.',
                    **selected_metrics}, file, ensure_ascii=False, indent=2)
     with open(ROOT / 'results' / 'model_info.json', 'w', encoding='utf-8') as file:
-        json.dump({'model': selected, 'risk_threshold': float(final_model['threshold']),
+        json.dump({'model': selected,
+                   'training_data_type': 'synthetic',
+                   'real_validation_status': 'Проверен тракт вибрации; внешняя проверка 24-часовых исходов ожидается.',
+                   'risk_threshold': float(final_model['threshold']),
                    'horizon_hours': 24,
                    'note': 'Порог настроен на валидации. Значения риска не калиброваны.'},
                   file, ensure_ascii=False, indent=2)
+
+    prevalence = float(test['failure_next_24h'].mean())
+    with open(ROOT / 'results' / 'model_audit.json', 'w', encoding='utf-8') as file:
+        json.dump({
+            'selection_uses_test': False,
+            'threshold_uses_test': False,
+            'temporal_split': True,
+            'feature_leakage_checks_passed': bool(leakage['passed'].all()),
+            'test_rows': int(len(test)),
+            'test_failure_rows': int(test['failure_next_24h'].sum()),
+            'eligible_failure_events': int(selected_metrics['total_events']),
+            'detected_failure_events': int(selected_metrics['detected_events']),
+            'no_skill_average_precision': round(prevalence, 4),
+            'model_average_precision': selected_metrics['average_precision'],
+            'limitations': [
+                'A08/A09 are synthetic',
+                'Only three monitored machines and four eligible test failures',
+                'Rows within one 24-hour pre-failure window are correlated',
+                'Risk scores are not calibrated probabilities',
+                'Real DAT files contain no 24-hour failure outcomes'
+            ]
+        }, file, ensure_ascii=False, indent=2)
     forecast.to_csv(ROOT / 'results' / 'forecast.csv', index=False, encoding='utf-8-sig')
     forecast.to_json(ROOT / 'results' / 'forecast.json', orient='records',
                      force_ascii=False, indent=2, date_format='iso')
@@ -81,6 +113,15 @@ def main():
     leakage.to_csv(ROOT / 'results' / 'leakage_check.csv', index=False, encoding='utf-8-sig')
     state_checks.to_csv(ROOT / 'results' / 'state_check.csv', index=False, encoding='utf-8-sig')
     selected_predictions.to_csv(ROOT / 'results' / 'test_predictions.csv', index=False)
+    fitted = final_model['model']
+    if hasattr(fitted, 'named_steps') and 'logisticregression' in fitted.named_steps:
+        values = fitted.named_steps['logisticregression'].coef_[0]
+        importance = pd.DataFrame({'feature': final_model['columns'],
+                                   'coefficient_standardized': values})
+        importance['importance_abs'] = importance['coefficient_standardized'].abs()
+        importance = importance.sort_values('importance_abs', ascending=False)
+        importance.to_csv(ROOT / 'results' / 'feature_importance.csv', index=False,
+                          encoding='utf-8-sig')
     print('\nПрогноз:\n', forecast[['machine_id', 'failure_risk', 'prediction_status']].to_string(index=False))
     print('\nРезультаты в папке results/')
 

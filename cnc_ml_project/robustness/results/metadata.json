@@ -1,0 +1,18 @@
+{
+  "model": "Logistic Regression",
+  "test_rows": 195,
+  "positive_rows": 32,
+  "events": 4,
+  "test_start": "2026-11-19 00:00:00+03:00",
+  "test_end": "2026-11-27 09:00:00+03:00",
+  "threshold": 0.75,
+  "repeats": 30,
+  "seed": 42,
+  "model_sha256": {
+    "evaluation_model.joblib": "7b285ddfc9f37b0f2f4b34f48f93e88b5f433a2943f26c6e5472d8c55b348384",
+    "failure_model.joblib": "cb78235593f31a49913751e91d56503d7af04b13ff2b32d24a4ec0270ee00531"
+  },
+  "total_stress_runs": 419,
+  "data_type": "SYNTHETIC",
+  "baseline_matches_saved": true
+}

@@ -1,0 +1,18 @@
+{
+  "experiment_type": "real vibration RMS in fixed synthetic machine contexts",
+  "model": "Logistic Regression",
+  "threshold": 0.75,
+  "real_signal_rows": 6,
+  "hybrid_scenarios": 18,
+  "alerts": 0,
+  "maximum_score": 0.0002800930078830338,
+  "maximum_score_fraction_of_threshold": 0.00037345734384404503,
+  "maximum_score_context": {
+    "wear_case": "new",
+    "channel": "A",
+    "machine_context": "M01",
+    "vibration_rms_mm_s": 3.3847531200724736
+  },
+  "interpretation": "The current model accepted physically measured vibration values and changed its score, but did not cross the alert threshold in any controlled scenario.",
+  "limitation": "The DAT records have no complete A08 predictors or known 24-hour failure outcomes, so this is not external performance validation."
+}

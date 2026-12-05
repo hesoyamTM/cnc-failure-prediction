@@ -1,6 +1,8 @@
 {
-  "model": "CatBoost",
-  "risk_threshold": 0.1,
+  "model": "Logistic Regression",
+  "training_data_type": "synthetic",
+  "real_validation_status": "Проверен тракт вибрации; внешняя проверка 24-часовых исходов ожидается.",
+  "risk_threshold": 0.75,
   "horizon_hours": 24,
-  "note": "Порог подобран на валидации, риск не калиброван"
+  "note": "Порог настроен на валидации. Значения риска не калиброваны."
 }
