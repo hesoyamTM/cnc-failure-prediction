@@ -1,0 +1,9 @@
+﻿model,period,rows,positives,average_precision,precision,recall,fp,fn
+Logistic Regression,train,833,125,0.9996,0.9398,1.0,8,0
+Logistic Regression,validation,256,40,0.9994,0.9524,1.0,2,0
+Random Forest,train,833,125,1.0,1.0,1.0,0,0
+Random Forest,validation,256,40,0.9994,0.975,0.975,1,1
+CatBoost,train,833,125,1.0,1.0,1.0,0,0
+CatBoost,validation,256,40,0.9994,0.975,0.975,1,1
+XGBoost,train,833,125,1.0,1.0,1.0,0,0
+XGBoost,validation,256,40,0.9977,1.0,0.975,0,1

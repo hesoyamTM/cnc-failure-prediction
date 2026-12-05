@@ -1,0 +1,3 @@
+﻿features,average_precision,recall,fp
+Со state,0.9994,0.975,1
+Без state,0.9988,0.975,1

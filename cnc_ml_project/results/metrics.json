@@ -1,13 +1,22 @@
 {
+  "selected_model": "CatBoost",
+  "best_by_validation": "Logistic Regression",
+  "model_choice": "CatBoost выбран для прототипа после сравнения",
   "train_note": "Модель проверена на более позднем периоде",
   "test_rows": 195,
   "test_positive": 32,
-  "average_precision": 0.9991,
+  "average_precision": 1.0,
   "precision": 1.0,
-  "recall": 0.9688,
-  "roc_auc": 0.9998,
+  "recall": 1.0,
+  "roc_auc": 1.0,
   "tn": 163,
   "fp": 0,
-  "fn": 1,
-  "tp": 31
+  "fn": 0,
+  "tp": 32,
+  "threshold": 0.1,
+  "f1": 1.0,
+  "f2": 1.0,
+  "detected_events": 4,
+  "total_events": 4,
+  "mean_lead_hours": 24.0
 }

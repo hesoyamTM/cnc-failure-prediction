@@ -1,0 +1,6 @@
+{
+  "model": "CatBoost",
+  "risk_threshold": 0.1,
+  "horizon_hours": 24,
+  "note": "Порог подобран на валидации, риск не калиброван"
+}
