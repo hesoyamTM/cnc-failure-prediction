@@ -10,12 +10,13 @@ from sklearn.preprocessing import StandardScaler
 from app.adapter.ml.day_ahead_alarms import summarize_alarms, validated_threshold
 from app.domain.day_ahead import LEAD, SPAN, DayAheadSample
 from app.domain.errors import ForecastNotTrained
-from app.domain.forecast import FEATURE_NAMES, LogisticModel, Sample
+from app.domain.forecast import LogisticModel, Sample
+from app.domain.vibration_level import LEVEL_FEATURES
 from app.usecase.dto import DayAheadFold, DayAheadMetrics, ModelMetrics, TrainedModel
 
 THRESHOLD = 0.5
 INVERSE_REGULARIZATION = 10.0
-VIBRATION_FEATURE = FEATURE_NAMES.index("vibration_rms_mm_s")
+VIBRATION_FEATURE = LEVEL_FEATURES.index("level_last_log")
 
 
 DAY_AHEAD_C = 1.0
@@ -115,7 +116,7 @@ def _fit(train: list[Sample], test: list[Sample]) -> TrainedModel:
     predicted = probabilities >= THRESHOLD
     true_positive = int((predicted & (test_y == 1)).sum())
     model = LogisticModel(
-        feature_names=FEATURE_NAMES,
+        feature_names=LEVEL_FEATURES,
         means=tuple(float(v) for v in scaler.mean_),
         scales=tuple(float(v) for v in scaler.scale_),
         weights=tuple(float(v) for v in classifier.coef_[0]),

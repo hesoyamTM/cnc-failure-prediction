@@ -1,5 +1,7 @@
 .venv/
 __pycache__/
 .local/
-data/
+data/*
+!data/open/
 *.pyc
+.ruff_cache/
